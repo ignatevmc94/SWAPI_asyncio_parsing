@@ -10,9 +10,12 @@ MAX_REQUESTS = 5
 
 
 async def get_person(person_id, http_session):
-    response = await http_session.get(f"{URL}{person_id}/")
-    json_data = await response.json()
-    return json_data
+    try:
+        response = await http_session.get(f"{URL}{person_id}/")
+        json_data = await response.json()
+        return json_data
+    except Exception:
+        return None
 
 
 async def insert_person(person_data: list[dict]):
@@ -44,10 +47,10 @@ async def main():
             task = asyncio.create_task(insert_person(results))
             all_tasks.append(task)
         await asyncio.gather(*all_tasks)
-        print(all_tasks)
     await close_orm()
 
 
 asyncio.run(main())
+
 
 
